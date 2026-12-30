@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Damaraka Polisetty | Operations, Business Analysis &amp; AI Associate</title>
+<meta name="description" content="MSc International Business Management (UK, 2024) combining 1.5+ years of UK operations leadership (95% compliance) with Python, LLMs, APIs, MCP, and Forward Deployed AI Engineering (In Progress)." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #16243B;
+    --ink-soft: #42536E;
+    --paper: #F8F7F3;
+    --paper-2: #FFFFFF;
+    --line: #E4E0D6;
+    --accent: #126E63;
+    --accent-soft: #E6F0ED;
+    --amber: #8A5A00;
+    --amber-soft: #FDF3DC;
+    --display: 'Space Grotesk', system-ui, sans-serif;
+    --body: 'Inter', system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --maxw: 1080px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--body);
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: inline-block;
+  }
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(248, 247, 243, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .brand {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 24px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+  .nav-links a:hover { color: var(--accent); }
+  header.hero {
+    padding: 76px 0 60px;
+    border-bottom: 1px solid var(--line);
+  }
+  h1 {
+    font-family: var(--display);
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+  }
+  .subtitle {
+    font-family: var(--display);
+    font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+    color: var(--ink-soft);
+    font-weight: 500;
+    margin-bottom: 18px;
+  }
+  .lead {
+    max-width: 720px;
+    font-size: 1.02rem;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+  }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 44px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--ink); color: #fff; }
+  .btn-secondary { background: var(--paper-2); color: var(--ink); border: 1px solid var(--line); }
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .metric-card {
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .metric-val {
+    font-family: var(--display);
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+  .metric-lbl { font-size: 0.82rem; color: var(--ink-soft); }
+  section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+  h2 {
+    font-family: var(--display);
+    font-size: clamp(1.55rem, 3vw, 2.05rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .section-intro { color: var(--ink-soft); max-width: 680px; margin-bottom: 32px; }
+  .grid-2 { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 36px; align-items: start; }
+  .fact-box {
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 22px;
+  }
+  .fact-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.88rem;
+  }
+  .fact-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .fact-k { color: var(--ink-soft); font-family: var(--mono); font-size: 0.76rem; text-transform: uppercase; }
+  .fact-v { font-weight: 600; text-align: right; }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 24px;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .card h3 { font-family: var(--display); font-size: 1.08rem; }
+  .badge {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    padding: 3px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+  .badge-live { background: var(--accent-soft); color: var(--accent); }
+  .badge-wip { background: var(--amber-soft); color: var(--amber); }
+  .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+  .tag {
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    border-radius: 5px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+  .exp-item {
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 26px;
+    margin-bottom: 18px;
+  }
+  .exp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .exp-role { font-family: var(--display); font-size: 1.18rem; font-weight: 700; }
+  .exp-date { font-family: var(--mono); font-size: 0.78rem; color: var(--accent); }
+  .exp-org { font-size: 0.92rem; color: var(--ink-soft); margin-bottom: 14px; }
+  .exp-org a { color: var(--accent); text-decoration: underline; }
+  .exp-list { padding-left: 18px; font-size: 0.93rem; color: var(--ink); }
+  .exp-list li { margin-bottom: 7px; }
+  .proj-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .proj-card p { font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 14px; }
+  .proj-link { font-size: 0.86rem; font-weight: 600; color: var(--accent); }
+  .contact-card {
+    background: var(--ink);
+    color: #fff;
+    border-radius: 12px;
+    padding: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+  .contact-card h2 { color: #fff; margin-bottom: 8px; }
+  .contact-card p { color: #CBD5E1; max-width: 520px; font-size: 0.95rem; }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn-light { background: #fff; color: var(--ink); }
+  .btn-ghost { border: 1px solid rgba(255,255,255,0.28); color: #fff; }
+  footer { padding: 28px 0 42px; font-size: 0.82rem; color: var(--ink-soft); }
+  .foot-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  @media (max-width: 820px) {
+    .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2, .skills-grid, .proj-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    header.hero { padding: 48px 0 40px; }
+    section { padding: 44px 0; }
+  }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">Damaraka Polisetty</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="wrap">
+      <span class="eyebrow">Operations · Business Analysis · Forward Deployed AI</span>
+      <h1>Damaraka Polisetty</h1>
+      <p class="subtitle">UK-trained operations leader building AI-assisted business workflows &amp; live web products.</p>
+      <p class="lead">
+        MSc International Business Management (University of East London, UK, 2024) graduate combining
+        1.5+ years of UK operations leadership supporting P&amp;L, KPIs, and 95% compliance targets with hands-on
+        Python, LLM/API/MCP integrations (ChatGPT, Claude, Gemini), and live B2B deployment at Fourkay Furniture.
+        Currently completing the Forward Deployed AI Engineer (FDE) program at Naresh i Technologies (In Progress).
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#experience">View Experience</a>
+        <a class="btn btn-secondary" href="https://www.fourkay.in/" target="_blank" rel="noopener">Live Project: fourkay.in</a>
+        <a class="btn btn-secondary" href="#contact">Get in Touch</a>
+      </div>
+      <div class="metrics">
+        <div class="metric-card">
+          <div class="metric-val">95%</div>
+          <div class="metric-lbl">Compliance target met at Barburrito (UK)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">1.5+ yrs</div>
+          <div class="metric-lbl">UK permanent full-time ops leadership (45 hrs/wk)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">Live</div>
+          <div class="metric-lbl">B2B web platform built &amp; deployed (fourkay.in)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">9 Modules</div>
+          <div class="metric-lbl">NareshIT FDE training (In Progress)</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="wrap grid-2">
+      <div>
+        <span class="eyebrow">About</span>
+        <h2>Understand the problem. Engineer the solution. Measure the impact.</h2>
+        <p style="color:var(--ink-soft);margin-bottom:14px;">
+          I sit at the intersection of business operations and practical AI implementation. During my permanent
+          full-time role as Deputy Manager at Barburrito (The Restaurant Group, UK), I supported daily P&amp;L, KPI
+          performance, rota forecasting, banking, stock control, waste management, onboarding, and SOP enforcement
+          meeting 95% compliance targets.
+        </p>
+        <p style="color:var(--ink-soft);">
+          Today at Fourkay Furniture, I own B2B digital operations — building and deploying the live production
+          website (<strong>fourkay.in</strong>), connecting ChatGPT, Claude, and Gemini via APIs and MCP
+          (Model Context Protocol), managing 6–7 active SKUs, leading buyer/supplier outreach, and producing
+          AI-generated marketing videos.
+        </p>
+      </div>
+      <div class="fact-box">
+        <div class="fact-row"><span class="fact-k">Focus</span><span class="fact-v">Ops, BA &amp; Junior FDE</span></div>
+        <div class="fact-row"><span class="fact-k">Location</span><span class="fact-v">Vijayawada / Hyderabad, India</span></div>
+        <div class="fact-row"><span class="fact-k">Markets</span><span class="fact-v">India, UK &amp; Global Remote</span></div>
+        <div class="fact-row"><span class="fact-k">Languages</span><span class="fact-v">English (Fluent) · Telugu (Native)</span></div>
+        <div class="fact-row"><span class="fact-k">Availability</span><span class="fact-v">Immediate / ASAP</span></div>
+        <div class="fact-row"><span class="fact-k">Authorization</span><span class="fact-v">India · Canada FSW pool</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <span class="eyebrow">Core Competencies</span>
+      <h2>Skills &amp; Technical Focus</h2>
+      <p class="section-intro">
+        Verified, hands-on capabilities are clearly separated from modules currently in progress under the
+        Naresh i Technologies Forward Deployed AI Engineer curriculum.
+      </p>
+      <div class="skills-grid">
+        <div class="card">
+          <div class="card-head">
+            <h3>AI, LLMs &amp; Web Delivery</h3>
+            <span class="badge badge-live">Active</span>
+          </div>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">OpenAI / ChatGPT</span>
+            <span class="tag">Anthropic Claude</span>
+            <span class="tag">Google Gemini</span>
+            <span class="tag">API Integrations</span>
+            <span class="tag">Model Context Protocol (MCP)</span>
+            <span class="tag">Prompt Engineering</span>
+            <span class="tag">AI-Assisted Web Deployment</span>
+            <span class="tag">AI Video Marketing</span>
+            <span class="tag">Social Media Marketing</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h3>Operations &amp; Commercial</h3>
+            <span class="badge badge-live">Active</span>
+          </div>
+          <div class="tags">
+            <span class="tag">P&amp;L Support</span>
+            <span class="tag">KPI Tracking</span>
+            <span class="tag">Compliance (95% Target)</span>
+            <span class="tag">SOP Enforcement</span>
+            <span class="tag">Stock Control &amp; SKU Tracking</span>
+            <span class="tag">Waste Management</span>
+            <span class="tag">Rota Forecasting</span>
+            <span class="tag">Recruitment &amp; Onboarding</span>
+            <span class="tag">B2B Buyer Outreach</span>
+            <span class="tag">Procurement Coordination</span>
+            <span class="tag">Customer Escalations</span>
+            <span class="tag">Continuous Improvement</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h3>Data, Back End &amp; Dashboards</h3>
+            <span class="badge badge-wip">In Progress · NareshIT FDE</span>
+          </div>
+          <div class="tags">
+            <span class="tag">Pandas &amp; Pydantic</span>
+            <span class="tag">SQL / PostgreSQL</span>
+            <span class="tag">pgvector</span>
+            <span class="tag">REST APIs</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">OAuth2 &amp; JWT</span>
+            <span class="tag">Webhooks</span>
+            <span class="tag">pytest &amp; Postman</span>
+            <span class="tag">React</span>
+            <span class="tag">TypeScript</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h3>Production RAG, Agents &amp; Cloud</h3>
+            <span class="badge badge-wip">In Progress · NareshIT FDE</span>
+          </div>
+          <div class="tags">
+            <span class="tag">Production RAG</span>
+            <span class="tag">Hybrid Search &amp; Citations</span>
+            <span class="tag">Ragas Evaluation</span>
+            <span class="tag">AI Agents &amp; Tool Calling</span>
+            <span class="tag">LangGraph</span>
+            <span class="tag">Prompt Guardrails</span>
+            <span class="tag">Docker</span>
+            <span class="tag">GitHub Actions (CI/CD)</span>
+            <span class="tag">AWS Deployment</span>
+            <span class="tag">LangSmith Monitoring</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <span class="eyebrow">Experience</span>
+      <h2>Professional Background</h2>
+      <p class="section-intro">Verified roles across B2B AI/digital operations in India and operations leadership in the UK.</p>
+
+      <article class="exp-item">
+        <div class="exp-top">
+          <span class="exp-role">Business Development &amp; AI Operations Associate</span>
+          <span class="exp-date">Mar 2026 – Present</span>
+        </div>
+        <div class="exp-org">Fourkay Furniture (<a href="https://www.fourkay.in/" target="_blank" rel="noopener">fourkay.in</a>) · Vijayawada, India</div>
+        <ul class="exp-list">
+          <li>Built and deployed the responsive B2B company website (<strong>fourkay.in</strong>) using AI development workflows for product catalogue browsing, bulk quote inquiries, distribution applications, and international sourcing requests.</li>
+          <li>Connected LLM tools (<strong>ChatGPT, Claude, Gemini</strong>) via APIs and <strong>MCP (Model Context Protocol)</strong> to streamline workflows, buyer research, and commercial communication.</li>
+          <li>Led B2B buyer outreach, supplier/procurement coordination, and SKU/stock tracking across 6–7 active products.</li>
+          <li>Produced AI-generated marketing videos and executed social media campaigns to drive brand visibility and inbound leads.</li>
+        </ul>
+      </article>
+
+      <article class="exp-item">
+        <div class="exp-top">
+          <span class="exp-role">Deputy Manager</span>
+          <span class="exp-date">Aug 2024 – Mar 2026</span>
+        </div>
+        <div class="exp-org">Barburrito (The Restaurant Group / Barburrito Group Limited) · United Kingdom · Full-Time (45 hrs/week)</div>
+        <ul class="exp-list">
+          <li>Deputised for the Store Manager across daily operations, back-of-house efficiency, security, and quality standards.</li>
+          <li>Enforced food safety, Health &amp; Safety, and operational SOPs consistently achieving <strong>95% compliance targets</strong>.</li>
+          <li>Supported P&amp;L delivery and KPI performance across rota forecasting, financial oversight, banking, stock control, and waste management.</li>
+          <li>Partnered with the General Manager on recruitment, onboarding, pre-shift briefings, and cross-training a multi-skilled team.</li>
+          <li>Resolved customer escalations promptly, fostered a feedback-driven service culture, and contributed to promotional initiatives and market trend tracking.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <span class="eyebrow">Portfolio</span>
+      <h2>Live Work &amp; FDE Build Roadmap</h2>
+      <p class="section-intro">Production B2B deployment plus upcoming capstone builds from the Naresh i Technologies FDE program.</p>
+      <div class="proj-grid">
+        <div class="card proj-card">
+          <div class="card-head">
+            <h3>Fourkay Furniture B2B Platform</h3>
+            <span class="badge badge-live">Live</span>
+          </div>
+          <p>
+            Designed, built via AI coding workflows, and deployed the production B2B website featuring interactive
+            catalogue filtering, bulk quote &amp; distribution routing, international sourcing inquiries, and paired
+            AI-generated video marketing.
+          </p>
+          <a class="proj-link" href="https://www.fourkay.in/" target="_blank" rel="noopener">Visit fourkay.in &rarr;</a>
+        </div>
+        <div class="card proj-card">
+          <div class="card-head">
+            <h3>AI Support Assistant (RAG + Dashboard)</h3>
+            <span class="badge badge-wip">In Progress</span>
+          </div>
+          <p>
+            Retrieval-augmented assistant answering e-commerce customer questions from business documents with grounded
+            citations, evaluation sets, and a client-facing dashboard (NareshIT FDE module).
+          </p>
+          <a class="proj-link" href="https://github.com/polisettydamaraka-commits" target="_blank" rel="noopener">Track on GitHub &rarr;</a>
+        </div>
+        <div class="card proj-card">
+          <div class="card-head">
+            <h3>Invoice &amp; Document Processing Agent</h3>
+            <span class="badge badge-wip">Planned</span>
+          </div>
+          <p>
+            Human-in-the-loop workflow agent automating finance team invoice and document checks with structured
+            validation and error recovery (NareshIT FDE module).
+          </p>
+        </div>
+        <div class="card proj-card">
+          <div class="card-head">
+            <h3>Sales Ops Agent via MCP</h3>
+            <span class="badge badge-wip">Planned</span>
+          </div>
+          <p>
+            Tool-calling sales operations agent connected to business systems via Model Context Protocol (MCP) for
+            research, pipeline updates, and stakeholder reporting (NareshIT FDE module).
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <span class="eyebrow">Education &amp; Training</span>
+      <h2>Academic &amp; Technical Foundation</h2>
+      <div class="exp-item">
+        <div class="exp-top">
+          <span class="exp-role">Forward Deployed AI Engineer (FDE) Training</span>
+          <span class="exp-date">2026 – Present · In Progress</span>
+        </div>
+        <div class="exp-org">Naresh i Technologies · Hyderabad, India (Live Online)</div>
+        <p style="font-size:0.93rem;color:var(--ink-soft);">
+          9-module practical program covering client discovery &amp; solution design, Python/Pandas/Pydantic &amp; SQL,
+          FastAPI REST APIs (OAuth2/JWT, webhooks, pytest/Postman), React &amp; TypeScript dashboards, Production RAG
+          (pgvector, Ragas), AI Agents (LangGraph, MCP, guardrails), Docker, GitHub Actions CI/CD, AWS deployment,
+          and LangSmith monitoring.
+        </p>
+      </div>
+      <div class="exp-item" style="margin-bottom:0;">
+        <div class="exp-top">
+          <span class="exp-role">MSc in International Business Management</span>
+          <span class="exp-date">2024</span>
+        </div>
+        <div class="exp-org">University of East London · United Kingdom</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <div>
+          <h2>Let’s connect</h2>
+          <p>
+            Open to Junior Forward Deployed Engineer, AI Implementation Associate, Operations Analyst,
+            Business Operations Associate, and Junior Business Analyst roles across Hyderabad, Bengaluru,
+            and Remote (India / Global).
+          </p>
+        </div>
+        <div class="contact-links">
+          <a class="btn btn-light" href="mailto:polisettydamaraka@gmail.com">polisettydamaraka@gmail.com</a>
+          <a class="btn btn-ghost" href="tel:+917672045842">+91 7672045842</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/damaraka-polisetty/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ghost" href="https://github.com/polisettydamaraka-commits" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <span>Damaraka Polisetty · Updated Dec 2026</span>
+      <span><a href="https://www.fourkay.in/" target="_blank" rel="noopener">fourkay.in</a> · <a href="https://github.com/polisettydamaraka-commits" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/damaraka-polisetty/" target="_blank" rel="noopener">LinkedIn</a></span>
+    </div>
+  </footer>
+</body>
+</html>
