@@ -10,23 +10,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
   /* =========================================================
-     DESIGN TOKENS — ONE ACCENT COLOR (#126E63) + NEUTRALS
+     DESIGN TOKENS — VIBRANT ELEGANT OBSIDIAN + ONE ACCENT (#14B8A6)
      ========================================================= */
   :root {
-    /* Neutrals */
-    --paper: #F7F6F2;
-    --surface: #FFFFFF;
-    --ink: #121A24;
-    --ink-2: #364152;
-    --ink-3: #647082;
-    --line: #E2DFD7;
-    --line-strong: #C9C5BA;
+    /* Rich Deep Surfaces */
+    --paper: #071419;
+    --paper-2: #0B1D24;
+    --surface: rgba(13, 33, 41, 0.76);
+    --surface-hover: rgba(16, 42, 52, 0.90);
+    --ink: #F2F7F6;
+    --ink-2: #A6BCC2;
+    --ink-3: #6E8890;
+    --line: rgba(255, 255, 255, 0.09);
+    --line-strong: rgba(255, 255, 255, 0.16);
 
-    /* Single Accent Color */
-    --accent: #126E63;
-    --accent-rgb: 18, 110, 99;
-    --accent-tint: rgba(18, 110, 99, 0.08);
-    --accent-border: rgba(18, 110, 99, 0.28);
+    /* Single Vibrant Accent Color (Luminous Teal / Emerald) */
+    --accent: #14B8A6;
+    --accent-rgb: 20, 184, 166;
+    --accent-tint: rgba(20, 184, 166, 0.13);
+    --accent-border: rgba(20, 184, 166, 0.36);
 
     /* Typography */
     --font-display: 'Space Grotesk', system-ui, sans-serif;
@@ -61,7 +63,12 @@
     font-family: var(--font-body);
     font-size: var(--t-body);
     color: var(--ink);
-    background: var(--paper);
+    background:
+      radial-gradient(1200px 720px at 85% 6%, rgba(20, 184, 166, 0.20), transparent 62%),
+      radial-gradient(900px 640px at 12% 38%, rgba(20, 184, 166, 0.11), transparent 64%),
+      radial-gradient(1000px 680px at 88% 72%, rgba(20, 184, 166, 0.12), transparent 64%),
+      linear-gradient(180deg, #061217 0%, #0A1B22 48%, #071419 100%);
+    background-attachment: fixed;
     line-height: 1.62;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
@@ -112,14 +119,14 @@
     left: 0;
     right: 0;
     z-index: 50;
-    background: rgba(247, 246, 242, 0.78);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: rgba(7, 20, 25, 0.56);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid transparent;
     transition: border-color 0.25s var(--ease-out), background 0.25s var(--ease-out);
   }
   nav.scrolled {
-    background: rgba(247, 246, 242, 0.92);
+    background: rgba(7, 20, 25, 0.86);
     border-bottom-color: var(--line);
   }
   .nav-inner {
@@ -223,8 +230,8 @@
     border-bottom: 1px solid var(--line);
     overflow: hidden;
     background:
-      radial-gradient(900px 520px at 82% 24%, rgba(18, 110, 99, 0.10), transparent 70%),
-      var(--paper);
+      radial-gradient(950px 560px at 80% 24%, rgba(20, 184, 166, 0.22), transparent 68%),
+      radial-gradient(700px 420px at 15% 80%, rgba(20, 184, 166, 0.08), transparent 70%);
   }
   #hero-canvas {
     position: absolute;
@@ -259,13 +266,14 @@
     margin-bottom: 30px;
   }
   .hero-meta-card {
-    background: rgba(255, 255, 255, 0.84);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 22px;
+    background: rgba(12, 31, 39, 0.76);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    padding: 24px;
     align-self: end;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   }
   .status-line {
     display: inline-flex;
@@ -283,13 +291,13 @@
     height: 8px;
     border-radius: 50%;
     background: var(--accent);
-    box-shadow: 0 0 0 0 rgba(18, 110, 99, 0.45);
+    box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.55);
     animation: pulse 2.2s infinite;
   }
   @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(18, 110, 99, 0.45); }
-    70% { box-shadow: 0 0 0 9px rgba(18, 110, 99, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(18, 110, 99, 0); }
+    0% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.55); }
+    70% { box-shadow: 0 0 0 9px rgba(20, 184, 166, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0); }
   }
   .hero-facts { display: grid; gap: 10px; }
   .hero-fact {
@@ -325,16 +333,21 @@
   .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .btn-primary {
     background: var(--accent);
-    color: #FFFFFF;
-    box-shadow: 0 6px 20px rgba(18, 110, 99, 0.20);
+    color: #041215;
+    box-shadow: 0 8px 26px rgba(20, 184, 166, 0.30);
   }
-  .btn-primary:hover { box-shadow: 0 10px 26px rgba(18, 110, 99, 0.28); }
+  .btn-primary:hover { box-shadow: 0 12px 34px rgba(20, 184, 166, 0.42); }
   .btn-secondary {
-    background: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.05);
     color: var(--ink);
     border-color: var(--line-strong);
+    backdrop-filter: blur(8px);
   }
-  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(20, 184, 166, 0.08);
+  }
 
   /* KPI Strip */
   .kpi-strip {
@@ -363,16 +376,20 @@
   /* Cards with crisp micro-interactions */
   .card {
     background: var(--surface);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: 14px;
     padding: 28px;
     height: 100%;
-    transition: transform 0.28s var(--ease-out), border-color 0.28s ease, box-shadow 0.28s ease;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    transition: transform 0.28s var(--ease-out), border-color 0.28s ease, background 0.28s ease, box-shadow 0.28s ease;
   }
   .card:hover {
-    transform: translateY(-3px);
+    transform: translateY(-4px);
+    background: var(--surface-hover);
     border-color: var(--accent-border);
-    box-shadow: 0 14px 36px rgba(18, 26, 36, 0.06);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(20, 184, 166, 0.14);
   }
   .card-head {
     display: flex;
@@ -426,22 +443,23 @@
     transition: background 0.2s ease, color 0.2s ease;
   }
   .filter-btn:hover { color: var(--ink); }
-  .filter-btn.active { background: var(--accent); color: #fff; }
-  .skill-card.dimmed { opacity: 0.34; transform: scale(0.985); }
+  .filter-btn.active { background: var(--accent); color: #041215; font-weight: 600; }
+  .skill-card.dimmed { opacity: 0.30; transform: scale(0.985); }
 
   .tags { display: flex; flex-wrap: wrap; gap: 8px; }
   .tag {
     font-size: 0.82rem;
     padding: 5px 11px;
     border-radius: 6px;
-    background: var(--paper);
+    background: rgba(255, 255, 255, 0.04);
     border: 1px solid var(--line);
     color: var(--ink);
-    transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-out);
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.2s var(--ease-out);
   }
   .tag:hover {
     border-color: var(--accent);
     color: var(--accent);
+    background: var(--accent-tint);
     transform: translateY(-1px);
   }
 
@@ -493,27 +511,29 @@
 
   /* Contact */
   .contact-band {
-    background: var(--ink);
-    color: #F7F6F2;
-    border-radius: 16px;
-    padding: 48px;
+    background: linear-gradient(135deg, rgba(16, 42, 52, 0.90), rgba(7, 20, 25, 0.96));
+    color: #F2F7F6;
+    border: 1px solid var(--accent-border);
+    border-radius: 18px;
+    padding: 52px;
     align-items: center;
     position: relative;
     overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
   }
   .contact-band::after {
     content: '';
     position: absolute;
-    width: 360px;
-    height: 360px;
+    width: 440px;
+    height: 440px;
     border-radius: 50%;
-    right: -120px;
-    top: -120px;
-    background: radial-gradient(circle, rgba(18, 110, 99, 0.42), transparent 70%);
+    right: -130px;
+    top: -140px;
+    background: radial-gradient(circle, rgba(20, 184, 166, 0.34), transparent 68%);
     pointer-events: none;
   }
   .contact-band h2 { color: #FFFFFF; margin-bottom: 12px; }
-  .contact-band p { color: #C5CEDB; max-width: 50ch; }
+  .contact-band p { color: #B8CDD2; max-width: 50ch; }
   .contact-actions { display: flex; flex-direction: column; gap: 10px; position: relative; z-index: 2; }
   .contact-chip {
     display: flex;
@@ -522,7 +542,7 @@
     gap: 14px;
     padding: 13px 16px;
     border-radius: 8px;
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.14);
     font-family: var(--font-mono);
     font-size: 0.82rem;
@@ -531,7 +551,7 @@
   }
   .contact-chip:hover {
     border-color: var(--accent);
-    background: rgba(18, 110, 99, 0.18);
+    background: rgba(20, 184, 166, 0.16);
     transform: translateX(3px);
   }
   .contact-chip small { color: #9FB0C4; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; }
@@ -542,8 +562,9 @@
     bottom: 24px;
     left: 50%;
     transform: translate(-50%, 16px);
-    background: var(--ink);
-    color: #FFFFFF;
+    background: var(--accent);
+    color: #041215;
+    font-weight: 600;
     padding: 10px 18px;
     border-radius: 999px;
     font-family: var(--font-mono);
@@ -553,7 +574,7 @@
     pointer-events: none;
     transition: opacity 0.25s ease, transform 0.25s var(--ease-out);
     z-index: 80;
-    box-shadow: 0 10px 30px rgba(18, 26, 36, 0.25);
+    box-shadow: 0 12px 32px rgba(20, 184, 166, 0.34);
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
@@ -965,7 +986,7 @@
     <div class="container">
       <div class="grid-12 contact-band reveal" style="--i:0">
         <div class="span-7">
-          <span class="kicker" style="color:#7DD3C7;">Get in touch</span>
+          <span class="kicker">Get in touch</span>
           <h2>Let’s build something useful.</h2>
           <p>
             Open to Junior Forward Deployed Engineer, AI Implementation Associate, Operations Analyst,
@@ -1065,9 +1086,9 @@
           float mask = smoothstep(-0.08, 0.92, uv.x) * (1.0 - smoothstep(0.86, 1.0, uv.y));
           float glow = smoothstep(0.25, 0.95, n) * 0.10 * mask;
 
-          // Single accent color #126E63 (vec3(0.071, 0.431, 0.388))
-          vec3 accent = vec3(0.071, 0.431, 0.388);
-          float alpha = clamp(line * 0.32 * mask + glow, 0.0, 0.46);
+          // Luminous single accent color #14B8A6 (vec3(0.078, 0.722, 0.651))
+          vec3 accent = vec3(0.078, 0.722, 0.651);
+          float alpha = clamp(line * 0.42 * mask + glow * 1.4, 0.0, 0.56);
           gl_FragColor = vec4(accent, alpha);
         }
       `;
@@ -1161,6 +1182,9 @@
       const max = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
       document.documentElement.style.setProperty('--scroll', (y / max).toFixed(4));
       nav.classList.toggle('scrolled', y > 24);
+      if (y < 240) {
+        navLinks.forEach((a) => a.classList.remove('active'));
+      }
       if (!prefersReduced) {
         const hp = Math.min(y / Math.max(window.innerHeight, 1), 1);
         heroContent.style.transform = `translate3d(0, ${(hp * 36).toFixed(1)}px, 0)`;
@@ -1183,6 +1207,7 @@
   const sections = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
   if ('IntersectionObserver' in window) {
     const spy = new IntersectionObserver((entries) => {
+      if (window.scrollY < 240) return;
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`));
