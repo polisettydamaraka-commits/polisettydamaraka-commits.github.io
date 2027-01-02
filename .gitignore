@@ -1,0 +1,7 @@
+.env
+*.key
+remotion/
+ollama/
+scripts/
+private/
+.DS_Store
